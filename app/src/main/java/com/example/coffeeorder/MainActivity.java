@@ -48,7 +48,10 @@ public class MainActivity extends AppCompatActivity {
      * This method is called when the order button is clicked.
      */
     public void submitOrder(View view) {
-        displayPrice(quantity * 5000);
+        int price = quantity * 5000;
+        String priceMessage = "That would be IDR" + price + " for " + quantity + " cups of coffee.";
+        priceMessage = priceMessage + "\nThank You!";
+        displayMessage(priceMessage);
     }
 
     /*
@@ -65,5 +68,13 @@ public class MainActivity extends AppCompatActivity {
     private void displayPrice(int number) {
         TextView priceTextView = (TextView) findViewById(R.id.priceAmount_TextView);
         priceTextView.setText(NumberFormat.getCurrencyInstance().format(number));
+    }
+
+    /*
+     * This method displays the given quantity value on the screen.
+     */
+    private void displayMessage(String message) {
+        TextView priceTextView = (TextView) findViewById(R.id.priceAmount_TextView);
+        priceTextView.setText(message);
     }
 }
